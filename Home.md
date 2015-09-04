@@ -53,8 +53,8 @@ Table 3 gives the frequency distribution of the household size and the social-pr
 
 Number of people (household size)
 
- |1|2|3|4|5|6+|Total
--|-|-|-|-|-|-–|-----
+    | 1   | 2     | 3     | 4     | 5     | 6+     | Total
+--- | --- | ----- | ----- | ----- | ----- | ------ | -----
 Farmers|6|0|0|0|0|0|6
 Craftsmen, merchants, CEOs|89|174|194|209|161|94|920
 Senior managers and intermediate occupations|402|333|253|270|108|65|1432
@@ -64,7 +64,7 @@ Workers|621|727|783|903|725|470|4209
 Retirees|2133|1856|528|217|110|90|4934
 Others without a profesionnal activity|348|265|195|176|76|54|1114
 Total|5297|4938|3325|2813|1747|1097|19207
-Table 3: Frequency distribution of Household size and social-professional category of household head
+**Table 3: Frequency distribution of Household size and social-professional category of household head**
 
 
 ### Example 3: Contingency distribution of housing’s types and housing’s number of rooms
@@ -80,12 +80,11 @@ Main Housings|Occasional Housings|Secondary Housings|Vacant Housings|Total
 5 rooms|2384|0|3|75|2462
 6+ rooms|939|0|3|10|952
 Total|19211|38|76|823|20149
-Table 4: Frequency disitrbution of housing types and housing’s number of rooms
+**Table 4: Frequency disitrbution of housing types and housing’s number of rooms**
 
 
 ## 2.2. Inference/deduction relationship between two attributes
 This data type establishes a relationship between the values of two attributes. If we know the value of one attribute, we can infer the value of other attribute. The following table gives the inference/deduction relationship between two attributes: Social-Professional Category and Hourly Net Salary. According to the relationship, if the value of “Social-Professional Category” is “Farmers”, we can deduce that the value of “Hourly Net Salary” is [5, 10].
-
 
 
 Social-Professional Category|Hourly Net Salary
@@ -98,7 +97,7 @@ Employees|[7, 14]
 Workers|[6, 12]
 Retirees|[4, 11]
 Others without professional activity|[2, 7]
-Table 5: Inference/deduction relationship between “social-professional category” and “hourly net salary” attributes.
+**Table 5: Inference/deduction relationship between “social-professional category” and “hourly net salary” attributes.**
 
 
 ## 2.3. Sample data
@@ -112,7 +111,7 @@ No|Gender|Age
 3|Female|60
 ...|...|...
 1000|Male|40
-Table 6: A sample data of a population.
+**Table 6: A sample data of a population.**
 
 
 Gen* offers some GAML operators to transform sample data into contingency table (frequency distribution of attributes) which then can be fed directly to the generator as input data.
@@ -178,7 +177,7 @@ Order|Content|Signification
 4|Value Type On Data|attribute value type on input data. There are two attribute value types: Unique (for UniqueAttributeValue) and Range (for RangeAttributeValue). A range value consists of a min value and a max value which are delimited by a colon (min_value:max_value).
 5|Values|a list of attribute values. Each attribute value is delimited by a semicolon (;). Attribute values type is defined by “Value Type On Data”.
 6|Value Type On Entity|attribute value type on generated entity. There are also two attribute value types (Unique and Range) as attribute value type on input data.
-Table 6: Header of the attribute file.
+Table 7: Header of the attribute file.
 
 The following table gives an example of an attribute file.
 
@@ -188,7 +187,7 @@ Category,category,string,Unique,C0; C1; C2; C3; C4; C5; C6; C7,Unique
 Gender,gender,bool,Unique,true; false,Unique
 Age,age,int,Range,0:4; 5:17; 18:24; 25:34; 35:49; 50:64; 65:100,Unique
 ```
-Table 7: Attribute file example 1
+Table 8: Attribute file example 1
 
 
 The first line is the file header.
@@ -199,13 +198,12 @@ The fourth line is the declaration of the “Age” attribute.  “age” is the
 For the sake of clarity in this document, from now on, the comma delimiter won’t appear in the CSV file anymore. The CSV file will be presented in the following tabular format.
 
 
-
 Name On Data|Name On Entity|Data Type|Value Type On Data|Values|Value Type On Entity
 ------------|--------------|---------|------------------|------|--------------------
 Category|category|string|Unique|C0; C1; C2; C3; C4; C5; C6; C7|Unique
 Gender|gender|bool|Unique|true; false|Unique
 Age|age|int|Range|0:4; 5:17; 18:24; 25:34; 35:49; 50:64; 65:100|Unique
-Table 8: Attribute file showed in tabular format.
+**Table 9: Attribute file showed in tabular format.**
 
 #### Generation rules
 The generation rules used by the generator are listed in CSV file. The first line is the file header. Each of the following lines points to a generation specification file. The following table gives an example of the generation rule list file.
@@ -215,7 +213,7 @@ Name|File|Rule Type
 ----|----|---------
 Distribution 1|../includes/population/People_GenerationRule1_Data.csv|Frequency Distribution
 Distribution 2|../includes/population/People_GenerationRule2_Data.csv|Frequency Distribution
-Table 9: Example of Generation rule list
+**Table 10: Example of Generation rule list**
 
 The signification of the file header is detailed in the following table.
 
@@ -225,7 +223,7 @@ Header content|Signification
 Name|name of the generation rule
 File|path to the generation rule specification file. In a GAMA model project, this is often the relative path (with respect to the location of the model file) to the generation rule specification file.
 Rule Type|type of the generation rule. It can be either Frequency Distribution or Inference
-Table 10: Header of generation rule list file.
+**Table 11: Header of generation rule list file.**
 
 
 #### Generation rule specification
@@ -246,8 +244,7 @@ C4|65:100|1
 C5|65:100|2123
 C6|65:100|0
 C7|65:100|0
-Table 11: Frequency distribution generation rule example 1.
-
+**Table 12: Frequency distribution generation rule example 1.**
 
 
 Category:Input|Gender:Output|Frequency
@@ -259,7 +256,7 @@ C2|TRUE|301
 C5|FALSE|1096
 C6|FALSE|1407
 C7|FALSE|0
-Table 12: Frequency distribution generation rule example 2.
+**Table 13: Frequency distribution generation rule example 2.**
 
 The first line is the file header. The last element (Frequency) of the header is the distribution frequency. Other elements of the header are written under the following format: “attribute name”:”attribute type”. “attribute name” is the attribute name. “attribute type” can take either Input or Output as value. The “Input” attribute type means that Gen* reads the attribute value from the GAMA agent. The “Output” attribute type means that Gen* generates the attribute value then writes the value to the GAMA agent.
 
@@ -274,10 +271,10 @@ The operator returns a list of maps that can be used with the “create” state
 list generated_synthetic_population <- population_from_csv(attribute_file.csv, generation_rules.csv, number_of_entities);
          create species_name from: generated_synthetic_population;
 ```
-Table 13: Pattern for creating GAMA agents from a generated synthetic population.
+**Table 14: Pattern for creating GAMA agents from a generated synthetic population.**
 
 
-According to table 13, we see that, firstly, we use the “population_from_csv” operator to ask Gen* to generate a synthetic population. Then, secondly, we create GAMA agents from the generated population.
+According to table 14, we see that, firstly, we use the “population_from_csv” operator to ask Gen* to generate a synthetic population. Then, secondly, we create GAMA agents from the generated population.
 
 ### Establishing the compositional relationship between agents
 In many cases, we need to generate several synthetic populations that have the compositional relationship between agents of different populations. For example, we would like to generate two synthetic populations: a synthetic population of households and a synthetic population of people. There is a compositional relationship between agents of these populations in the sense that several “people” agents live in a “household” agent. Therefore, we need to establish the relationship between the generated agents. Gen* supports the modeler to create this relationship thanks to the IPopulationsLinker concept. This concept is realized in GAMA as the IGamaPopulationsLinker (Java) interface. To establish the relationship between generated agents of different populations, we need to follow the following steps:
@@ -297,10 +294,10 @@ list household_population <- population_from_csv('../Household_Attributes.csv', 
 	list<list> populations_to_link <- [ generated_households, generated_people ];
 	let linker_result <- link_populations('household_size_linker', populations_to_link);
 ```
-Table 14: Pattern for establishing the relationships between agents of different synthetic populations.
+**Table 15: Pattern for establishing the relationships between agents of different synthetic populations.**
 
 
-According to table 14, we are dealing with two populations: “household” and “people”. First of all, we generate the population of “household” and create “household” agents from the generated population. Then we generate the population of “people” and create “people” agents from the generated population. After that we use the “link_populations” operator to ask the “household_size_linker” population linker to establish the compositional relationship between “household” and “people” agents. This linker puts people into a house according to the “household_size” attribute of the “household” agent.
+According to table 15, we are dealing with two populations: “household” and “people”. First of all, we generate the population of “household” and create “household” agents from the generated population. Then we generate the population of “people” and create “people” agents from the generated population. After that we use the “link_populations” operator to ask the “household_size_linker” population linker to establish the compositional relationship between “household” and “people” agents. This linker puts people into a house according to the “household_size” attribute of the “household” agent.
 
 The following table gives the source code of the IGamaPopulationsLinker interface. The “establishRelationship” method is responsible for creating the compositional relationship between agents of different populations.
 
@@ -316,8 +313,7 @@ public interface IGamaPopulationsLinker {
     public abstract void establishRelationship(final IScope scope, final IList<IList<IMacroAgent>> populations);
 }
 ```
-Table 15: IGamaPopulationsLinker interface.
-
+**Table 16: IGamaPopulationsLinker interface.**
 
 
 To develop a linker, we write a Java class that implements the IGamaPopulationsLinker interface and give the linker a name. The following table gives the code skeleton of the “household_size_linker” population linker. The “establishRelationship” method is responsible for putting people into households according to household size. The linker name can then be refered in the GAML code if we want to execute the linker (e.g., see table 14).
@@ -346,7 +342,7 @@ public class MiroPopulationsLinker implements IGamaPopulationsLinker {
     }
 }
 ```
-Table 16: Code skeleton of “household_size_linker” population linker.
+**Table 17: Code skeleton of “household_size_linker” population linker.**
 
 
 # 5. Case studies
@@ -363,7 +359,7 @@ Name On Data|Name On Entity|Data Type|Value Type On Data|Values|Value Type On En
 Category|category|string|Unique|C0; C1; C2; C3; C4; C5; C6; C7|Unique
 Gender|gender|bool|Unique|true; false|Unique
 Age|age|int|Range|0:4; 5:17; 18:24; 25:34; 35:49; 50:64; 65:100|Unique
-Table 17: People_Attributes.csv
+**Table 18: People_Attributes.csv**
 
 
 #### Generation rules
@@ -373,12 +369,11 @@ Name|File|Rule Type
 ----|----|---------
 Distribution 1|../includes/population/People_GenerationRule1_Data.csv|Frequency Distribution
 Distribution 2|../includes/population/People_GenerationRule2_Data.csv|Frequency Distribution
-Table 18: People_GenerationRules.csv
+**Table 19: People_GenerationRules.csv**
 
 
 #### Generation rule specification
 The specification of our two generation rules is found in the following two CSV files. The first CSV file details the frequency distribution of social-professional category and age attributes. The second CSV file is the frequency distribution of social-professional category and gender attributes.
-
 
 
 Category:Output|Age:Output|Frequency
@@ -439,8 +434,7 @@ C4|65:100|1
 C5|65:100|2123
 C6|65:100|0
 C7|65:100|0
-Table 19: People_GeneratiionRule1.csv
-
+**Table 20: People_GeneratiionRule1.csv**
 
 
 Category:Input|Gender:Output|Frequency
@@ -461,8 +455,7 @@ C4|FALSE|634
 C5|FALSE|1096
 C6|FALSE|1407
 C7|FALSE|0
-Table 20: People_GenerationRule2.csv
-
+**Table 21: People_GenerationRule2.csv**
 
 
 ### Generating “household” population
@@ -470,11 +463,10 @@ Table 20: People_GenerationRule2.csv
 We need to generate only one attribute of the “household” population: Household Size. This attribute represents the number of people in a household.
 
 
-
 Name On Data|Name On Entity|Data Type|Value Type On Data|Values|Value Type On Entity
 ------------|--------------|---------|------------------|------|--------------------
 Household Size|householdSize|int|Unique|1; 2; 3; 4; 5; 6; 7; 9|Unique
-Table 21: Household_Attributes.csv
+**Table 22: Household_Attributes.csv**
 
 
 #### Generation rules
@@ -484,12 +476,11 @@ The “household” generator has one generation rule.
 Name|File|Rule Type
 ----|----|---------
 Distribution 1|../includes/population/Household_GenerationRule_Data.csv|Frequency Distribution
-Table 22: Household_GenerationRules.csv
+**Table 23: Household_GenerationRules.csv**
 
 
 #### Generation rule specification
 The following CSV file details the specification of the generation rule.
-
 
 
 Household size:Output|Frequency
@@ -503,7 +494,7 @@ Household size:Output|Frequency
 7|11
 8|4
 9|0
-Table 23: Household_GenerationRule_Data.csv
+**Table 24: Household_GenerationRule_Data.csv**
 
 
 #### Establishing the compositional relationship between “people” and “household”
@@ -582,7 +573,7 @@ public class MiroPopulationsLinker implements IGamaPopulationsLinker {
     }
 }
 ```
-Table 24: Java implementation of “miro_household_size_linker”.
+**Table 25: Java implementation of “miro_household_size_linker”.**
 
 
 The implementation of the populations linker is a little bit long. However, we are interested in the “establishRelationship” method. The main idea of this method is that it iterates through two GAMA agent populations: “people” and “household” then puts people agents into household agents according to the “householdSize” attribute. The linker tries to ensure that the number of people of a household is equal to “householdSize” attribute value of the corresponding household. There may exist some household agents that don’t have any member people although the “householdSize” attribute is positive. The reason is that there is no more available people (people that are not yet belong to any household). Therefore, the linker can not assign members for these households.
@@ -642,7 +633,7 @@ experiment miro_household_with_people type: gui {
 	}
 }
 ```
-Table 25: Sample model of populations linker usage.
+**Table 26: Sample model of populations linker usage.**
 
 
 After loading the “miro_household_with_people” experiment in GAMA, we can inspect “household” agents to see that “member_people” list contains “people” agents as members.
