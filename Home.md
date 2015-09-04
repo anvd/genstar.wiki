@@ -277,6 +277,271 @@ Table 15: IGamaPopulationsLinker interface.
 
 To develop a linker, we write a Java class that implements the IGamaPopulationsLinker interface and give the linker a name. The following table gives the code skeleton of the “household_size_linker” population linker. The “establishRelationship” method is responsible for putting people into households according to household size. The linker name can then be refered in the GAML code if we want to execute the linker (e.g., see table 14).
 
+```
+@populations_linker(name = "household_size_linker")
+public class MiroPopulationsLinker implements IGamaPopulationsLinker {
 
+    @Override
+    public void setTotalRound(int totalRound) {
+    }
+
+    @Override
+    public int getTotalRound() {
+	return 0;
+    }
+
+    @Override
+    public int getCurrentRound() {
+	return 0;
+    }
+
+    @Override
+    public void establishRelationship(final IScope scope, final IList<IList<IMacroAgent>> populations) {
+        // putting people into households according to household’s size
+    }
+}
+```
+Table 16: Code skeleton of “household_size_linker” population linker.
+
+
+# 5. Case studies
+## 5.1. MIRO model
+In MIRO (urban mobility) model, we need to generate the population of residents and households in Grenoble city. We would like to generation two synthetic populations: “people” and “household”. A household consists of several people.  For “people” entity, we need to generate the following attributes: social-professional category, age and sex. Concerning “household” entity, we would to generate “household size” attribute.
+
+### Generating “people” population
+#### Attributes
+Generated attributes of “people” population are defined in the following CSV file
+
+
+Name On Data|Name On Entity|Data Type|Value Type On Data|Values|Value Type On Entity
+------------|--------------|---------|------------------|------|--------------------
+Category|category|string|Unique|C0; C1; C2; C3; C4; C5; C6; C7|Unique
+Gender|gender|bool|Unique|true; false|Unique
+Age|age|int|Range|0:4; 5:17; 18:24; 25:34; 35:49; 50:64; 65:100|Unique
+Table 17: People_Attributes.csv
+
+
+#### Generation rules
+The list of generation rules is defined in People_GenerationRules.csv file. We can see that this generator consists of two generation rules.
+
+Name|File|Rule Type
+----|----|---------
+Distribution 1|../includes/population/People_GenerationRule1_Data.csv|Frequency Distribution
+Distribution 2|../includes/population/People_GenerationRule2_Data.csv|Frequency Distribution
+Table 18: People_GenerationRules.csv
+
+
+#### Generation rule specification
+The specification of our two generation rules is found in the following two CSV files. The first CSV file details the frequency distribution of social-professional category and age attributes. The second CSV file is the frequency distribution of social-professional category and gender attributes.
+
+
+
+Category:Output|Age:Output|Frequency
+---------------|----------|---------
+C0|0:4|0
+C1|0:4|0
+C2|0:4|0
+C3|0:4|0
+C4|0:4|0
+C5|0:4|0
+C6|0:4|0
+C7|0:4|0
+C0|5:17|0
+C1|5:17|7
+C2|5:17|6
+C3|5:17|0
+C4|5:17|14
+C5|5:17|0
+C6|5:17|2876
+C7|5:17|0
+C0|18:24|0
+C1|18:24|76
+C2|18:24|102
+C3|18:24|0
+C4|18:24|1136
+C5|18:24|0
+C6|18:24|0
+C7|18:24|0
+C0|25:34|1253
+C1|25:34|218
+C2|25:34|144
+C3|25:34|0
+C4|25:34|97
+C5|25:34|3
+C6|25:34|9
+C7|25:34|0
+C0|35:49|2658
+C1|35:49|630
+C2|35:49|195
+C3|35:49|0
+C4|35:49|19
+C5|35:49|5
+C6|35:49|10
+C7|35:49|0
+C0|50:64|0
+C1|50:64|371
+C2|50:64|129
+C3|50:64|2706
+C4|50:64|16
+C5|50:64|0
+C6|50:64|2
+C7|50:64|0
+C0|65:100|3
+C1|65:100|11
+C2|65:100|1
+C3|65:100|0
+C4|65:100|1
+C5|65:100|2123
+C6|65:100|0
+C7|65:100|0
+Table 19: People_GeneratiionRule1.csv
+
+
+
+Category:Input|Gender:Output|Frequency
+--------------|-------------|---------
+C0|TRUE|2221
+C1|TRUE|203
+C2|TRUE|301
+C3|TRUE|1458
+C4|TRUE|649
+C5|TRUE|1035
+C6|TRUE|1490
+C7|TRUE|0
+C0|FALSE|1693
+C1|FALSE|1110
+C2|FALSE|276
+C3|FALSE|1248
+C4|FALSE|634
+C5|FALSE|1096
+C6|FALSE|1407
+C7|FALSE|0
+Table 20: People_GenerationRule2.csv
+
+
+
+### Generating “household” population
+#### Attributes
+We need to generate only one attribute of the “household” population: Household Size. This attribute represents the number of people in a household.
+
+
+
+Name On Data|Name On Entity|Data Type|Value Type On Data|Values|Value Type On Entity
+------------|--------------|---------|------------------|------|--------------------
+Household Size|householdSize|int|Unique|1; 2; 3; 4; 5; 6; 7; 9|Unique
+Table 21: Household_Attributes.csv
+
+
+#### Generation rules
+The “household” generator has one generation rule.
+
+
+Name|File|Rule Type
+----|----|---------
+Distribution 1|../includes/population/Household_GenerationRule_Data.csv|Frequency Distribution
+Table 22: Household_GenerationRules.csv
+
+
+#### Generation rule specification
+The following CSV file details the specification of the generation rule.
+
+
+
+Household size:Output|Frequency
+---------------------|---------
+1|1957
+2|2320
+3|856
+4|877
+5|333
+6|62
+7|11
+8|4
+9|0
+Table 23: Household_GenerationRule_Data.csv
+
+
+#### Establishing the compositional relationship between “people” and “household”
+To establish the compositional relationship between agents “people” and “household” population, we develop a Java class that implements the IGamaPopulationsLinker. We name our linker “miro_population_linker”.
+
+```
+package ummisco.genstar.gama.populations_linker;
+
+import java.util.List;
+
+import msi.gama.metamodel.agent.IMacroAgent;
+import msi.gama.precompiler.GamlAnnotations.populations_linker;
+import msi.gama.runtime.IScope;
+import msi.gama.runtime.exceptions.GamaRuntimeException;
+import msi.gama.util.GamaListFactory;
+import msi.gama.util.IList;
+import msi.gaml.extensions.genstar.IGamaPopulationsLinker;
+import msi.gaml.types.Types;
+
+
+@populations_linker(name = "miro_household_size_linker")
+public class MiroPopulationsLinker implements IGamaPopulationsLinker {
+
+    @Override public void setTotalRound(int totalRound) { }
+
+    @Override public int getTotalRound() { return 0; }
+
+    @Override public int getCurrentRound() { return 0; }
+
+    @Override public void establishRelationship(final IScope scope, final IList<IList<IMacroAgent>> populations) {
+         if (populations.size() != 2) { GamaRuntimeException.error("'populations' must contain 2 populations.", scope); }
+		
+        List<IMacroAgent> firstPopulation = populations.get(0);
+        List<IMacroAgent> secondPopulation = populations.get(1);
+		
+        if (firstPopulation.isEmpty() || secondPopulation.isEmpty()) { return; }
+		
+        String firstSpeciesName = firstPopulation.get(0).getSpeciesName();
+        String secondSpeciesName = secondPopulation.get(0).getSpeciesName();
+		
+        String GAML_PEOPLE_SPECIES = "people";
+        String GAML_HOUSEHOLD_SPECIES = "household";
+		
+        if ( ( !firstSpeciesName.equals(GAML_PEOPLE_SPECIES) &&     !firstSpeciesName.equals(GAML_HOUSEHOLD_SPECIES) ) 
+|| (!secondSpeciesName.equals(GAML_PEOPLE_SPECIES) && !secondSpeciesName.equals(GAML_HOUSEHOLD_SPECIES)) ) {
+            GamaRuntimeException.error("Invalid GAML species. Expected [" + GAML_PEOPLE_SPECIES + ", " + GAML_HOUSEHOLD_SPECIES + "] species.", scope);
+        }
+		
+        List<IMacroAgent> peoplePopulation;
+        List<IMacroAgent> householdPopulation;
+        if (firstSpeciesName.equals(GAML_PEOPLE_SPECIES)) {
+	peoplePopulation = firstPopulation;
+	householdPopulation = secondPopulation;
+        } else {
+	peoplePopulation = secondPopulation;
+	householdPopulation = firstPopulation;
+        }
+		
+        int memberAttributeSet = 0;
+        int peoplePopulationIndex = 0;
+        for (IMacroAgent household : householdPopulation) {
+            Integer householdSize = (Integer) household.getAttribute("householdSize");
+			
+	// GAML field name: "member_people"
+	IList<IMacroAgent> member_people = GamaListFactory.create(Types.AGENT);
+			
+	for (int peopleCurrentIndex = peoplePopulationIndex; peopleCurrentIndex < (peoplePopulationIndex + householdSize);  peopleCurrentIndex++) {
+	    if (peopleCurrentIndex >= peoplePopulation.size()) { return; } // out of people
+	        member_people.add(peoplePopulation.get(peopleCurrentIndex));
+	    }
+	    peoplePopulationIndex += member_people.size();
+			
+	    household.setAttribute("member_people", member_people);
+	    memberAttributeSet++;
+	}
+    }
+}
+```
+Table 24: Java implementation of “miro_household_size_linker”.
+
+
+The implementation of the populations linker is a little bit long. However, we are interested in the “establishRelationship” method. The main idea of this method is that it iterates through two GAMA agent populations: “people” and “household” then puts people agents into household agents according to the “householdSize” attribute. The linker tries to ensure that the number of people of a household is equal to “householdSize” attribute value of the corresponding household. There may exist some household agents that don’t have any member people although the “householdSize” attribute is positive. The reason is that there is no more available people (people that are not yet belong to any household). Therefore, the linker can not assign members for these households.
+
+To invoke this populations linker in GAML, we can use the “link_populations” operation and refer to the linker name. The following GAML sample model shows how to generate two synthetic populations (“people” and “household”) then ask the “miro_household_size_linker” population to establish the compositional relationship between “people” and “household” agents.
 
 A PDF of WIKI version is also available for [download](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/WIKIGen.pdf)
