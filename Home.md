@@ -4,7 +4,7 @@
 Gen* is a synthetic population generator for agent-based simulation. It generates synthetic agent populations conforming to input data. Thanks to the GAMA integration, generated synthetic populations can be directly used in GAMA simulations. The development is Gen* is financially supported by the French National Research Agency.
 
 ## 2. Input data
-In order to generate synthetic populations, Gen* needs a set of input data. These kinds of data are often available in the public census databases such as the [French National Institute of Statistics and Economic Study (INSEE)](http://www.insee.fr), the United States Census Bureau (USCB), the General Statistics Office of Vietnam (GSO). This section describes some input data supported by Gen*.
+In order to generate synthetic populations, Gen* needs a set of input data. These kinds of data are often available in the public census databases such as the [French National Institute of Statistics and Economic Study (INSEE)](http://www.insee.fr), the [United States Census Bureau (USCB)](http://www.census.gov), the [General Statistics Office of Vietnam (GSO)](http://http://www.gso.gov.vn/). This section describes some input data supported by Gen*.
 
 ## 2.1. Contingency table
 In statistics, a contingency table is a type of table in matrix format that displays the (multivariate) frequency distribution of the variables or attributes. In this text, variable and attribute has the same meaning so they are interchangeable.
