@@ -17,7 +17,7 @@ For example, suppose that we have two attribute, sex and handedness. Sex has two
 **Males**|43|9|52
 **Females**|44|4|48
 **Totals**|87|13|100
-Table 1: Example of contingency table.
+**Table 1: Example of contingency table.**
 
 The numbers of the males, females, and right- and left-handed individuals are called marginal totals. The grand total, i.e., the total number of individuals represented in the contingency table, is the number in the bottom right corner.
 
@@ -49,3 +49,30 @@ Table 2 gives the frequency distribution of sex and age group of Bondy town’s 
 **Table 2: Frequency distribution of sex and age group**
 
 
+### Example 2: Contingency table of household size and social-professional category
+Table 2 gives the frequency distribution of the household size and the social-profesionnal category of the household head (an adult is selected as the household head). Two concerned attributes are household size and social-professional category of the household’s head. The “household size” attribute consists of the following values: 1, 2, 3, 4, 5, 6+. The “social-professional category of the household’s head” includes the following values: “Farmers”, “Carftsmen, merchants, CEOs”, “Senior managers and intermediate occupations”, “Intermediate professions”, “Employees”, “Retirees”, “Others without professional activity”.
+
+
+_**TODO table 3**_
+
+### Example 3: Contingency distribution of housing’s types and housing’s number of rooms
+Table 3 illustrates the frequency distribution of housing types and housing’s number of rooms. Two concerned attributes are “housing type” and “housing’s number of rooms”. The “housing type” attribute consists of the following attributes: “Main Housings”, “Occasional Housings”, “Secondary Housings” and “Vacant Housings”. The “number of rooms” attribute has the following values: _1, 2, 3, 4, 5, 6+_.
+
+**_TODO Table 4_**
+
+## 2.2. Inference/deduction relationship between two attributes
+This data type establishes a relationship between the values of two attributes. If we know the value of one attribute, we can infer the value of other attribute. The following table gives the inference/deduction relationship between two attributes: Social-Professional Category and Hourly Net Salary. According to the relationship, if the value of “Social-Professional Category” is “Farmers”, we can deduce that the value of “Hourly Net Salary” is [5, 10].
+
+_**TODO Table 5**_
+
+## 2.3. Sample data
+Sample data is a set of individuals randomly sampled from a population. To collect the sample data, we often perform surveys on the target population. For example, the following table gives a sample data of a population of people of a city. The sample shows that we are interested in two attributes: Gender and Age. The sample size is 1000 people.
+
+_**TODO Table 6**_
+
+Gen* offers some GAML operators to transform sample data into contignecy table (frequency distribution of attributes) which then can be fed directly to the generator as input data.
+
+## 3. Meta-model
+Gen* bases on a meta-model which defines concepts for representing the input data. This section describes the Gen*’s meta-model.
+
+TODO image
