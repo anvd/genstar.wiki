@@ -31,8 +31,6 @@ Gen* accepts contingency table as its input data. However, it doesn’t expect m
 Table 2 gives the frequency distribution of sex and age group of Bondy town’s population. This table includes two concerned attributes: “sex” and “age”. The “sex” attribute consists of two possible values: Male and Female. The “age” attribute includes the following possible values: _[0, 2], [3, 5], [6, 10], [11, 17], [18, 24], [25, 39], [40, 54], [55, 64], [65, 79], [80, 80+]_
 
 
-
-
  | Men | Women | Total
 --- | --- | ----- | -----
 **< 3 years old**|1374|1418|2793
@@ -50,25 +48,72 @@ Table 2 gives the frequency distribution of sex and age group of Bondy town’s 
 
 
 ### Example 2: Contingency table of household size and social-professional category
-Table 2 gives the frequency distribution of the household size and the social-profesionnal category of the household head (an adult is selected as the household head). Two concerned attributes are household size and social-professional category of the household’s head. The “household size” attribute consists of the following values: 1, 2, 3, 4, 5, 6+. The “social-professional category of the household’s head” includes the following values: “Farmers”, “Carftsmen, merchants, CEOs”, “Senior managers and intermediate occupations”, “Intermediate professions”, “Employees”, “Retirees”, “Others without professional activity”.
+Table 3 gives the frequency distribution of the household size and the social-profesionnal category of the household head (an adult is selected as the household head). Two concerned attributes are household size and social-professional category of the household’s head. The “household size” attribute consists of the following values: 1, 2, 3, 4, 5, 6+. The “social-professional category of the household’s head” includes the following values: “Farmers”, “Carftsmen, merchants, CEOs”, “Senior managers and intermediate occupations”, “Intermediate professions”, “Employees”, “Retirees”, “Others without professional activity”.
 
 
-_**TODO table 3**_
+Number of people (household size)
+
+ |1|2|3|4|5|6+|Total
+-|-|-|-|-|-|-–|-----
+Farmers|6|0|0|0|0|0|6
+Craftsmen, merchants, CEOs|89|174|194|209|161|94|920
+Senior managers and intermediate occupations|402|333|253|270|108|65|1432
+Intermediate professions|740|658|614|534|219|130|2905
+Employees|948|925|758|504|338|185|3659
+Workers|621|727|783|903|725|470|4209
+Retirees|2133|1856|528|217|110|90|4934
+Others without a profesionnal activity|348|265|195|176|76|54|1114
+Total|5297|4938|3325|2813|1747|1097|19207
+Table 3: Frequency distribution of Household size and social-professional category of household head
+
 
 ### Example 3: Contingency distribution of housing’s types and housing’s number of rooms
-Table 3 illustrates the frequency distribution of housing types and housing’s number of rooms. Two concerned attributes are “housing type” and “housing’s number of rooms”. The “housing type” attribute consists of the following attributes: “Main Housings”, “Occasional Housings”, “Secondary Housings” and “Vacant Housings”. The “number of rooms” attribute has the following values: _1, 2, 3, 4, 5, 6+_.
+Table 4 illustrates the frequency distribution of housing types and housing’s number of rooms. Two concerned attributes are “housing type” and “housing’s number of rooms”. The “housing type” attribute consists of the following attributes: “Main Housings”, “Occasional Housings”, “Secondary Housings” and “Vacant Housings”. The “number of rooms” attribute has the following values: _1, 2, 3, 4, 5, 6+_.
 
-**_TODO Table 4_**
+
+Main Housings|Occasional Housings|Secondary Housings|Vacant Housings|Total
+-------------|-------------------|------------------|---------------|-----
+1 room|1037|5|4|71|1118
+2 rooms|3627|15|12|313|3968
+3 rooms|6453|7|32|251|6743
+4 rooms|4770|10|23|103|4906
+5 rooms|2384|0|3|75|2462
+6+ rooms|939|0|3|10|952
+Total|19211|38|76|823|20149
+Table 4: Frequency disitrbution of housing types and housing’s number of rooms
+
 
 ## 2.2. Inference/deduction relationship between two attributes
 This data type establishes a relationship between the values of two attributes. If we know the value of one attribute, we can infer the value of other attribute. The following table gives the inference/deduction relationship between two attributes: Social-Professional Category and Hourly Net Salary. According to the relationship, if the value of “Social-Professional Category” is “Farmers”, we can deduce that the value of “Hourly Net Salary” is [5, 10].
 
-_**TODO Table 5**_
+
+
+Social-Professional Category|Hourly Net Salary
+----------------------------|-----------------
+Farmers|[5, 10]
+Craftsmen, merchants, CEOs|[8, 20]
+Managers and higher intellectual professions|[10, 18]
+Intermediate professions|[10, 18]
+Employees|[7, 14]
+Workers|[6, 12]
+Retirees|[4, 11]
+Others without professional activity|[2, 7]
+Table 5: Inference/deduction relationship between “social-professional category” and “hourly net salary” attributes.
+
 
 ## 2.3. Sample data
 Sample data is a set of individuals randomly sampled from a population. To collect the sample data, we often perform surveys on the target population. For example, the following table gives a sample data of a population of people of a city. The sample shows that we are interested in two attributes: Gender and Age. The sample size is 1000 people.
 
-_**TODO Table 6**_
+
+No|Gender|Age
+--|------|---
+1|Male|35
+2|Female|37
+3|Female|60
+...|...|...
+1000|Male|40
+Table 6: A sample data of a population.
+
 
 Gen* offers some GAML operators to transform sample data into contingency table (frequency distribution of attributes) which then can be fed directly to the generator as input data.
 
@@ -606,4 +651,4 @@ After loading the “miro_household_with_people” experiment in GAMA, we can in
 # References
 [1] Contingency table https://en.wikipedia.org/wiki/Contingency_table
 
-A PDF of WIKI version is also available for [download](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/WIKIGen.pdf)
+**Note:** A PDF of WIKI version is also available for [download](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/WIKIGen.pdf)
