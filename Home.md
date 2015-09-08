@@ -32,7 +32,7 @@ Table 2 gives the frequency distribution of sex and age group of Bondy town’s 
 
 
  | Men | Women | Total
---- | --- | ----- | -----
+----|-----|-------|------
 **< 3 years old**|1374|1418|2793
 **3 to 5 years old**|1352|1375|2727
 **6 to 10 years old**|2076|1879|2954
