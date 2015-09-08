@@ -176,7 +176,7 @@ Order|Content|Signification
 4|Value Type On Data|attribute value type on input data. There are two attribute value types: Unique (for UniqueAttributeValue) and Range (for RangeAttributeValue). A range value consists of a min value and a max value which are delimited by a colon (min_value:max_value).
 5|Values|a list of attribute values. Each attribute value is delimited by a semicolon (;). Attribute values type is defined by “Value Type On Data”.
 6|Value Type On Entity|attribute value type on generated entity. There are also two attribute value types (Unique and Range) as attribute value type on input data.
-Table 7: Header of the attribute file.
+**Table 7: Header of the attribute file.**
 
 The following table gives an example of an attribute file.
 
@@ -186,7 +186,7 @@ Category,category,string,Unique,C0; C1; C2; C3; C4; C5; C6; C7,Unique
 Gender,gender,bool,Unique,true; false,Unique
 Age,age,int,Range,0:4; 5:17; 18:24; 25:34; 35:49; 50:64; 65:100,Unique
 ```
-Table 8: Attribute file example 1
+**Table 8: Attribute file example 1**
 
 
 The first line is the file header.
