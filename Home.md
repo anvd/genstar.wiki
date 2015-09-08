@@ -146,7 +146,7 @@ An UniqueValuesAttribute can consist of several instances of UniqueValue. For ex
 Figure 3 depicts two types of generation rule supported by Gen*: FrequencyDistributionRule and AttributeInferenceGenerationRule.  A FrequencyDistributionRule represents a contingency table (e.g., table 1, table 2, table 3). An AttributeInferenceGenerationRule encapsulates an inference/deduction relationship between two attributes (e.g., table 4). The AttributeValuesFrequency represents the number of entities the same set of attribute values (frequency). For example, consider the population of Bondy by sex and age (table 1), the number of entities with {sex = male, age = [0, 2]} is 1374. The number of entities with {sex = female, age = [3, 5]} is 1375.
 
 
-![Figure 4: Meta-model (part 4)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_part4.png)
+![Figure 4: Meta-model (part 4)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Metamodel_part4.png)
 **Figure 4: Meta-model (part 4)**
 
 GenstarGenerator represents the generation of synthetic populations. GenstarGenerator is composed of one or several SyntheticPopulationGenerator. For example, a GenstarGenerator consists of two synthetic population generators (SyntheticPopulationGenerator): “generator 1” and “generator 2”. Generator 1 is responsible for generating the population of households. Generator 2 is in charge of generating the population of inhabitants.
