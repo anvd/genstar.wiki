@@ -105,6 +105,11 @@ Sample data is a set of individuals randomly sampled from a population. To colle
 
 No|Gender|Age
 ----------------------------|----------------------------|-----------------
+1|Male|35
+2|Female|37
+3|Female|60
+...|...|...
+1000|Male|40
 **Table 6: A sample data of a population.**
 
 
