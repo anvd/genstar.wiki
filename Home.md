@@ -118,7 +118,7 @@ Gen* offers some GAML operators to transform sample data into contingency table 
 ## 3. Meta-model
 Gen* bases on a meta-model which defines concepts for representing the input data. This section describes the Gen*’s meta-model.
 
-![Figure 1: Meta-model (part 1)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_part1.png)
+![Figure 1: Meta-model (part 1)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_part1.png "Figure 1: Meta-model (part 1)")
 
 
 Figure 1 depicts the first part of the meta-model. In order to generate a synthetic population, we define a SyntheticPopulationGenerator. A SyntheticPopulationGenerator consists of one or several AbstractAttributes and GenerationRules. 
