@@ -67,7 +67,7 @@ Total|5297|4938|3325|2813|1747|1097|19207
 **Table 3: Frequency distribution of Household size and social-professional category of household head**
 
 
-### Example 3: Contingency distribution of housing’s types and housing’s number of rooms
+### Example 3: Contingency table of housing’s types and housing’s number of rooms
 Table 4 illustrates the frequency distribution of housing types and housing’s number of rooms. Two concerned attributes are “housing type” and “housing’s number of rooms”. The “housing type” attribute consists of the following attributes: “Main Housings”, “Occasional Housings”, “Secondary Housings” and “Vacant Housings”. The “number of rooms” attribute has the following values: _1, 2, 3, 4, 5, 6+_.
 
 
