@@ -233,6 +233,19 @@ This CSV file gives the detail specification of a generation rule. The following
 
 Category:Output|Age:Output|Frequency
 ---------------|----------|---------
+C0|0:4|0
+C1|0:4|0
+C2|0:4|0
+C3|0:4|0
+C4|0:4|0
+C5|50:64|0
+C6|50:64|2
+C7|50:64|0
+...|...|...
+C4|65:100|1
+C5|65:100|2123
+C6|65:100|0
+C7|65:100|0
 **Table 12: Frequency distribution generation rule example 1.**
 
 
