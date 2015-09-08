@@ -232,6 +232,7 @@ This CSV file gives the detail specification of a generation rule. The following
 
 
 Category:Output|Age:Output|Frequency
+---------------|----------|---------
 **Table 12: Frequency distribution generation rule example 1.**
 
 
