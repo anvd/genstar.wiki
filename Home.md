@@ -21,9 +21,9 @@ For example, suppose that we have two attribute, sex and handedness. Sex has two
 
 The numbers of the males, females, and right- and left-handed individuals are called marginal totals. The grand total, i.e., the total number of individuals represented in the contingency table, is the number in the bottom right corner.
 
-The example above is the simplest kind of contingency table, a table in which eachattribute has only two levels (attribute values); this is called a 2 × 2 contingency table. In principle, any number of rows and columns may be used. There may also be more than two attributes. Each attribute also has a data type, e.g., boolean, string, interger, … 
+The above example is the simplest kind of contingency table, a table in which each attribute has only two levels (attribute values); this is called a 2 × 2 contingency table. In principle, any number of rows and columns may be used. There may be also more than two attributes. Each attribute also has a data type, e.g., boolean, string, integer, … 
 
-For a more detail description of the contingency table, please have a look at [1].
+For a more detail description of the contingency table, please have a look at [this link](https://en.wikipedia.org/wiki/Contingency_table).
 
 Gen* accepts contingency table as its input data. However, it doesn’t expect marginal totals and grand total values in the contingency table. The following paragraphs give some examples of the contingency tables that are used as Gen’s input data.
 
@@ -106,11 +106,6 @@ Sample data is a set of individuals randomly sampled from a population. To colle
 
 No|Gender|Age
 --|------|---
-1|Male|35
-2|Female|37
-3|Female|60
-...|...|...
-1000|Male|40
 **Table 6: A sample data of a population.**
 
 
@@ -638,8 +633,5 @@ experiment miro_household_with_people type: gui {
 
 After loading the “miro_household_with_people” experiment in GAMA, we can inspect “household” agents to see that “member_people” list contains “people” agents as members.
 
-
-# References
-[1] Contingency table https://en.wikipedia.org/wiki/Contingency_table
 
 **Note:** A PDF of WIKI version is also available for [download](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/WIKIGen.pdf)
