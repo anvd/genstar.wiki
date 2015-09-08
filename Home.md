@@ -639,6 +639,3 @@ experiment miro_household_with_people type: gui {
 
 
 After loading the “miro_household_with_people” experiment in GAMA, we can inspect “household” agents to see that “member_people” list contains “people” agents as members.
-
-
-**Note:** A PDF of WIKI version is also available for [download](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/WIKIGen.pdf)
