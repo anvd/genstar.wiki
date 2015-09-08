@@ -103,8 +103,8 @@ Others without professional activity|[2, 7]
 ## 2.3. Sample data
 Sample data is a set of individuals randomly sampled from a population. To collect the sample data, we often perform surveys on the target population. For example, the following table gives a sample data of a population of people of a city. The sample shows that we are interested in two attributes: Gender and Age. The sample size is 1000 people.
 
-ab | Gender | Age
--- | ------ | ---
+Social-Professional Category|Hourly Net Salary
+----------------------------|-----------------
 **Table 6: A sample data of a population.**
 
 
