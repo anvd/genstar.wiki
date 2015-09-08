@@ -232,19 +232,6 @@ This CSV file gives the detail specification of a generation rule. The following
 
 
 Category:Output|Age:Output|Frequency
-C0|0:4|0
-C1|0:4|0
-C2|0:4|0
-C3|0:4|0
-C4|0:4|0
-C5|50:64|0
-C6|50:64|2
-C7|50:64|0
-...|...|...
-C4|65:100|1
-C5|65:100|2123
-C6|65:100|0
-C7|65:100|0
 **Table 12: Frequency distribution generation rule example 1.**
 
 
@@ -270,7 +257,7 @@ The operator returns a list of maps that can be used with the “create” state
 
 ```
 list generated_synthetic_population <- population_from_csv(attribute_file.csv, generation_rules.csv, number_of_entities);
-         create species_name from: generated_synthetic_population;
+create species_name from: generated_synthetic_population;
 ```
 **Table 14: Pattern for creating GAMA agents from a generated synthetic population.**
 
@@ -287,13 +274,13 @@ The GAML pattern for creating the relationship between agents of different popul
 
 ```
 list household_population <- population_from_csv('../Household_Attributes.csv', '../Household_GenerationRules.csv', nb_of_households);
-	create household from: household_population returns: generated_households;
+create household from: household_population returns: generated_households;
 		
-	list people_population <- population_from_csv('../People_Attributes.csv', '../People_GenerationRules.csv', nb_of_people);
-	create people from: people_population returns: generated_people;
+list people_population <- population_from_csv('../People_Attributes.csv', '../People_GenerationRules.csv', nb_of_people);
+create people from: people_population returns: generated_people;
 		
-	list<list> populations_to_link <- [ generated_households, generated_people ];
-	let linker_result <- link_populations('household_size_linker', populations_to_link);
+list<list> populations_to_link <- [ generated_households, generated_people ];
+let linker_result <- link_populations('household_size_linker', populations_to_link);
 ```
 **Table 15: Pattern for establishing the relationships between agents of different synthetic populations.**
 
