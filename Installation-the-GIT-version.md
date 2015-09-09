@@ -6,27 +6,27 @@ After installing the source of GAMA, you can proceed with importing the source c
 The Gen* source code should now be downloaded from the GIT repository (hosted by GitHub). A local clone of the remote repository will be created ; then the projects will be (logically) imported into the Eclipse workspace.
 
 1. Open the Git perspective:
-* * Windows > Open Perspective > Other...
-* * Choose Git 
+** Windows > Open Perspective > Other...
+** Choose Git 
 ![GIT perspective](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Git_perspective.png)
 
 2. Click on "Clone a Git repository" 
 ![Clone repository](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Clone_repository.png)
 
-* * In Source Git repository window:
-* * * Fill in the URI label with: https://github.com/anvd/genstar.git
-* * * Other fields will be automatically filled in. 
+** In Source Git repository window:
+*** Fill in the URI label with: https://github.com/anvd/genstar.git
+*** Other fields will be automatically filled in. 
 ![Source GIT repository](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Source_Git_repository.png)
 
-* * In Branch Selection windows,
-* * * check the master branch
-* * * Next 
+** In Branch Selection windows,
+*** check the master branch
+*** Next 
 ![Master branch](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Master_branch.png)
 
-* * In Local Destination windows,
-* * * Choose a Directory (where the source files will be downloaded).
-* * * Everything else should be unchecked
-* * * Finish 
+** In Local Destination windows,
+*** Choose a Directory (where the source files will be downloaded).
+*** Everything else should be unchecked
+*** Finish 
 ![Local destination](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Local_destination.png)
 
 # Import projects into workspace
@@ -37,14 +37,14 @@ You have now to import projects into the workspace (notice that the folders down
 ![Import projects](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Import_projects.png)
 
 * In the Select a wizard to use for importing projects window:
-* * "Import existing projects" should be checked
-* * "Working Directory" should be selected 
+** "Import existing projects" should be checked
+** "Working Directory" should be selected 
 ![Import existing projects](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Import_existing_projects.png)
 
 * In Import Projects window:
-* * * Uncheck « Search for nested project »
-* * * Check the projects you want to import
-* * * Finish 
+*** Uncheck « Search for nested project »
+*** Check the projects you want to import
+*** Finish 
 ![Import projects detail](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Import_projects_detail.png)
 
 
