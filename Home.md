@@ -155,7 +155,9 @@ IPopulationLinker helps to establish the relationships between the entities gene
 ## 4. GAMA integration
 Gen* is integrated with [GAMA platform](https://github.com/gama-platform/gama). The modeller can control the generator in the GAMA model thanks to the provided GAML operators. For example, the modeler can use GAML operators to generate synthetic populations which can be used to create agents for the GAMA model. This section presents how we can generate synthetic populations using GAML operators.
 
-### Generating a synthetic population
+### 4.1. Installing Gen* plug-ins
+
+### 4.2. Generating a synthetic population
 In order to generate a synthetic population, the first step is to prepare input data. The second step is to use GAML operators to generate the synthetic population from the input data. This section details these two steps.
 
 #### Input data
