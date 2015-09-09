@@ -1,4 +1,4 @@
-# Get code source from GitHub
+### Get code source from GitHub
 To run Gen* from source code, first of all, we need to [install the GIT version of GAMA](https://github.com/gama-platform/gama/wiki/G__InstallingGitVersion). After installing the source of GAMA, you can proceed with importing the source code of Gen*.
 
 The Gen* source code should now be downloaded from the GIT repository (hosted by GitHub). A local clone of the remote repository will be created ; then the projects will be (logically) imported into the Eclipse workspace.
@@ -6,7 +6,9 @@ The Gen* source code should now be downloaded from the GIT repository (hosted by
 1. Open the Git perspective:
   * Windows > Open Perspective > Other...
   * Choose Git.
+
 ![GIT perspective](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Git_perspective.png)
+
 2. Click on "Clone a Git repository" 
 ![Clone repository](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Clone_repository.png)
   * In Source Git repository window:
@@ -23,7 +25,7 @@ The Gen* source code should now be downloaded from the GIT repository (hosted by
     * Finish
 ![Local destination](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Local_destination.png)
 
-## Import projects into workspace
+### Import projects into workspace
 You have now to import projects into the workspace (notice that the folders downloaded during the clone will neither be copied nor moved).
 
 1. In the Git perspective and the Git Repositories view, Right-Click on "Working Directory" inside the gama repository, and choose "Import projects" 
@@ -39,6 +41,6 @@ You have now to import projects into the workspace (notice that the folders down
 ![Import projects detail](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Import_projects_detail.png)
 
 
-## Declaring GAMA & Gen* dependency
+### Declaring GAMA & Gen* dependency
 To make GAMA recognise Gen*, open gama.1.7.Eclispe_3_8_2.product then add "ummisco.genstar.feature" feature to the list of dependencies.
 ![Genstar feature](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Genstar_feature.png)
