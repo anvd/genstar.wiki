@@ -8,7 +8,6 @@ The Gen* source code should now be downloaded from the GIT repository (hosted by
   * Choose Git.
 
 ![GIT perspective](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Git_perspective.png)
-
 2. Click on "Clone a Git repository" 
 ![Clone repository](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Clone_repository.png)
   * In Source Git repository window:
