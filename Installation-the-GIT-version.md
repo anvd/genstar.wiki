@@ -6,8 +6,8 @@ After installing the source of GAMA, you can proceed with importing the source c
 The Gen* source code should now be downloaded from the GIT repository (hosted by GitHub). A local clone of the remote repository will be created ; then the projects will be (logically) imported into the Eclipse workspace.
 
 1. Open the Git perspective:
-* Windows > Open Perspective > Other...
-* Choose Git
+  * Windows > Open Perspective > Other...
+  * Choose Git
 ![GIT perspective](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Git_perspective.png)
 
 2. Click on "Clone a Git repository" 
