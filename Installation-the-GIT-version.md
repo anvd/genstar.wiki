@@ -1,13 +1,11 @@
 # Get code source from GitHub
-To run Gen* from source code, first of all, we need to [install the GIT version of GAMA](https://github.com/gama-platform/gama/wiki/G__InstallingGitVersion).
-
-After installing the source of GAMA, you can proceed with importing the source code of Gen*.
+To run Gen* from source code, first of all, we need to [install the GIT version of GAMA](https://github.com/gama-platform/gama/wiki/G__InstallingGitVersion). After installing the source of GAMA, you can proceed with importing the source code of Gen*.
 
 The Gen* source code should now be downloaded from the GIT repository (hosted by GitHub). A local clone of the remote repository will be created ; then the projects will be (logically) imported into the Eclipse workspace.
 
 1. Open the Git perspective:
   * Windows > Open Perspective > Other...
-  * Choose Git
+  * Choose Git.
 ![GIT perspective](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Git_perspective.png)
 2. Click on "Clone a Git repository" 
 ![Clone repository](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Clone_repository.png)
