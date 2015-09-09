@@ -1,7 +1,7 @@
 # Gen*: Synthetic Populations Generator for Agent-Based Model
 
 ## 1. Introduction
-Gen* is a synthetic population generator for agent-based simulation. It generates synthetic agent populations conforming to input data. Thanks to the GAMA integration, generated synthetic populations can be directly used in GAMA simulations. The development is Gen* is financially supported by the [http://www.agence-nationale-recherche.fr/](French National Research Agency).
+Gen* is a synthetic population generator for agent-based simulation. It generates synthetic agent populations conforming to input data. Thanks to the GAMA integration, generated synthetic populations can be directly used in GAMA simulations. The development is Gen* is financially supported by the [French National Research Agency](http://www.agence-nationale-recherche.fr/).
 
 ## 2. Input data
 In order to generate synthetic populations, Gen* needs a set of input data. These kinds of data are often available in the public census databases such as the [French National Institute of Statistics and Economic Study (INSEE)](http://www.insee.fr), the [United States Census Bureau (USCB)](http://www.census.gov), the [General Statistics Office of Vietnam (GSO)](http://http://www.gso.gov.vn/). This section describes some input data supported by Gen*.
