@@ -9,12 +9,12 @@ The Gen* source code should now be downloaded from the GIT repository (hosted by
   ![GIT perspective](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Git_perspective.png)
 2. Click on "Clone a Git repository" 
 ![Clone repository](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Clone_repository.png)
-  * In Source Git repository window:
+  * In Source Git repository window
     * Fill in the URI label with: https://github.com/anvd/genstar.git
     * Other fields will be automatically filled in. 
 ![Source GIT repository](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Source_Git_repository.png)
 
-  * In Branch Selection windows,
+  * In Branch Selection windows
     * check the master branch
     * Next
 ![Master branch](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Master_branch.png)
