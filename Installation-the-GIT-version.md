@@ -13,20 +13,20 @@ The Gen* source code should now be downloaded from the GIT repository (hosted by
 2. Click on "Clone a Git repository" 
 ![Clone repository](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Clone_repository.png)
 
-** In Source Git repository window:
-*** Fill in the URI label with: https://github.com/anvd/genstar.git
-*** Other fields will be automatically filled in. 
+  * In Source Git repository window:
+    * Fill in the URI label with: https://github.com/anvd/genstar.git
+    * Other fields will be automatically filled in. 
 ![Source GIT repository](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Source_Git_repository.png)
 
-** In Branch Selection windows, **
-*** check the master branch ***
-*** Next ***
+  * In Branch Selection windows,
+    * check the master branch
+    * Next
 ![Master branch](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Master_branch.png)
 
-** In Local Destination windows, **
-*** Choose a Directory (where the source files will be downloaded). ***
-*** Everything else should be unchecked ***
-*** Finish ***
+  * In Local Destination windows,
+    * Choose a Directory (where the source files will be downloaded).
+    * Everything else should be unchecked
+    * Finish
 ![Local destination](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Local_destination.png)
 
 # Import projects into workspace
@@ -36,17 +36,18 @@ You have now to import projects into the workspace (notice that the folders down
 1. In the Git perspective and the Git Repositories view, Right-Click on "Working Directory" inside the gama repository, and choose "Import projects" 
 ![Import projects](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Import_projects.png)
 
-* In the Select a wizard to use for importing projects window: *
-** "Import existing projects" should be checked **
-** "Working Directory" should be selected **
+  * In the Select a wizard to use for importing projects window:
+    * "Import existing projects" should be checked
+    * "Working Directory" should be selected
 ![Import existing projects](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Import_existing_projects.png)
 
-** In Import Projects window:**
-*** Uncheck « Search for nested project » ***
-*** Check the projects you want to import ***
-*** Finish ***
+  * In Import Projects window:
+    * Uncheck « Search for nested project »
+    * Check the projects you want to import
+    * Finish
 ![Import projects detail](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Import_projects_detail.png)
 
 
+# Declaring GAMA & Gen* dependency
 To make GAMA recognise Gen*, open gama.1.7.Eclispe_3_8_2.product then add "ummisco.genstar.feature" feature to the list of dependencies.
 ![Genstar feature](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Genstar_feature.png)
