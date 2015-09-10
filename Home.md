@@ -155,9 +155,7 @@ IPopulationLinker helps to establish the relationships between the entities gene
 ## 4. GAMA integration
 Gen* is integrated with [GAMA platform](https://github.com/gama-platform/gama). It offers a set of GAML operators allowing the modeller to control the generation of synthetic populations from a GAMA model. Instructions for the installation of Gen*'s GIT version can be found [here](https://github.com/anvd/genstar/wiki/Installing-the-GIT-version). This section presents how we can generate synthetic populations using GAML operators.
 
-### 4.1. Installing Gen* plug-ins
-
-### 4.2. Generating a synthetic population
+### Generating a synthetic population
 In order to generate a synthetic population, the first step is to prepare input data. The second step is to use GAML operators to generate the synthetic population from the input data. This section details these two steps.
 
 #### Input data
