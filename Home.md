@@ -129,7 +129,7 @@ An ISyntheticPopulationGenerator represents the population generator. We have tw
 **Figure 2: Synthetic population generators**
 
 
-A GenerationRule (a generation rule) encapsulates an input data format, for example, sample data, contingency table (frequency distribution), inference/deduction relationship. It defines how an input data is used to generate the attribute values. 
+A GenerationRule (a generation rule) encapsulates an input data format, for example, sample data, contingency table (frequency distribution), inference/deduction relationship. It defines how an input data is used to generate the attribute values. There are two types of generation rule: SampleBasedGenerationRule and SampleFreeGenerationRule.
 
 ![Figure 3: Generation rules](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/GenerationRules.png)
 **Figure 3: Generation rules**
