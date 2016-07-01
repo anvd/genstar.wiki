@@ -151,6 +151,23 @@ A RangeValuesAttribute can consist of severals instances of RangeValue. For exam
 
 An attribute has the following properties: name of attribute on input data, name of attribute on generated entity, data type of the attribute (and its valid values), value class of in data (i.e., unique value, range value), value class of generated entity (i.e., unique value, range value).
 
+The following figure includes the most basic concepts of the meta-model and their relationship. Each generator has a set of attributes. A generator can have one or several generation rules. The generator is responsible for generating the population. These basic concepts are abstract. We can define new kinds of attributes, generators and generation rules by subclassing these concepts. The meta-model is therefore extensible.
+
+![Figure 6: Basic concepts](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_BasicConcepts.png)
+**Figure 6: Basic concepts**
+
+A SampleFreeGenerator can be composed of one or several sample free generation rules. There are currently three supported sample free generation rules: AttributeInferenceGenerationRule, FrequencyDistributionGenerationRule and CustomSampleFreeGenerationRule. An AttributeInferenceGenerationRule encapsulates an inference/deduction relationship between two attributes (e.g., table 4). A FrequencyDistributionRule represents a contingency table (e.g., table 1, table 2, table 3). If a custom free generation rules is not yet supported by Gen*, the user can implement his/her own generation rule by subclassing the CustomSampleFreeGenerationRule.
+
+![Figure 7: Sample free generator](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/SampleFreeGenerator.png)
+**Figure 7: Sample free generator**
+
+
+A instance of SampleBasedGenerator includes an instance of SampleBasedGenerationRule. ISampleData encapsulate the sample input data of a sample based generation rule. Currently, there are two supported sampled based generation rule: IpfGenerationRule and IpuGenerationRule. IpfGenerationRule generates a synthetic population using the Iterative Proportional Fitting (IPF) algorithm. IPF algorithm can only control one level of population (e.g., either household or inhabitant). IpuGenerationRule generates a synthetic population using the Iterative Proportional Updating (IPU) algorithm. IPU algorithm can control two levels of population: group level population and component level population (e.g., household population and inhabitant population).
+
+![Figure 8: Sample-based generator](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/SampleBasedGenerator.png)
+**Figure 8: Sample-based generator**
+
+
 ----- META_MODEL -
 ![Figure 1: Meta-model (part 1)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_part1.png "Figure 1: Meta-model (part 1)")
 **Figure 1: Meta-model (part 1)**
