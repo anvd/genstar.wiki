@@ -123,29 +123,33 @@ The main purpose of Gen* is to generate synthetic populations. Therefore, we hav
 ![Figure 1: IPopulation and Entity](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/IPopulation_Entity.png "Figure 1: IPopulation and Entity")
 **Figure 1: IPopulation and Entity**
 
-An ISyntheticPopulationGenerator represents the population generator. We have two kinds of population generator: SampleBasedGenerator and SampleFreeGenerator. The difference between the two is on their input data. A SampleBasedGenerator bases on sample data to generate synthetic population. A sample free generate bases on other kinds of input data (not sample data) to generate synthetic population.
-
-![Figure 2: Synthetic population generators](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Generators.png)
-**Figure 2: Synthetic population generators**
-
 
 A GenerationRule (a generation rule) encapsulates an input data (e.g., sample data, contingency table,... ) and an algorithm helping to generate the synthetic population from associated the input data. There are two types of generation rule: SampleBasedGenerationRule and SampleFreeGenerationRule. SampleBasedGenerationRule contains a sample data as input data and an algorithm for generating the synthetic population from the sample data. SampleFreeGeneration includes an input data that is not sample data and an algorithm for generating the synthetic population from the input data.
 
-![Figure 3: Generation rules](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/GenerationRules.png)
-**Figure 3: Generation rules**
+![Figure 2: Generation rules](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/GenerationRules.png)
+**Figure 2: Generation rules**
 
+An ISyntheticPopulationGenerator represents the population generator. A generator is composed of a set of generation rules. We have two kinds of population generator: SampleBasedGenerator and SampleFreeGenerator. The difference between the two is on their input data. A SampleBasedGenerator bases on sample data to generate synthetic population. A sample free generate bases on other kinds of input data (not sample data) to generate synthetic population.
 
-Each entity has a set of attributes. Entities of a population share the same set of attributes. An attribute has a data type and contains a set of valid values. AbstractAttribute and AttributeValue abstract classes are the bases of different types of attributes and attributes values in Gen*.
+![Figure 3: Synthetic population generators](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Generators.png)
+**Figure 3: Synthetic population generators**
+
+An AbstractAttribute represents an attribute of the entity that we would like to generate, e.g., age, sex, socio-professional category. Each entity has a set of attributes. Entities of a population share the same set of attributes. An attribute has a data type and contains a set of valid values. AbstractAttribute and AttributeValue abstract classes are the bases of different types of attributes and attributes values in Gen*. The DataType concept represents the data type of an AttributeValue.
 
 ![Figure 4: AbstractAttribute and Attribute Value](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/AbstractAttribute_AttributeValue.png)
 **Figure 4: Attribute and Attribute Value**
 
+Gen* supports three types of attribute: UniqueValuesAttribute, RangeValuesAttribute and UniqueValuesAttributeWithRangeInput. There are two types of attribute value: UniqueValue and RangeValue. UniqueValue represents the unique values, e.g., male, female, 1, 2, … RangeValue encapsulates range values, e.g., [0, 2], [3, 5]. An AttributeValue has a data type such as boolean, string, integer, … 
+
+An UniqueValuesAttribute can consist of several instances of UniqueValue. For example, “sex” attribute of “inhabitant” population can be represented as an instance of UniqueValuesAttribute which consists of two instances of UniqueValue. These instances has boolean data type and take “true” and “false” as values to represent “male” and “female”. “Number of rooms” attribute of household can be represented as an instance of UniquesValueAttribute. This instance contains six instances of UniqueValue having integer as data type to represent six integers: 1, 2, 3, 4, 5, 6.
+
+A RangeValuesAttribute can consist of severals instances of RangeValue. For example, "age" attribute of "inhabitant" population can be represented as an instance of UniqueValuesAttribute which includes several instances of RangValue (e.g., [0..15], [16..30], [31..50], [50..100]).
 
 
 ![Figure 5: Attributes and Attribute Values](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Attributes_AttributeValues.png)
 **Figure 5: Attributes and Attribute Values**
 
-
+An attribute has the following properties: name of attribute on input data, name of attribute on generated entity, data type of the attribute (and its valid values), value class of in data (i.e., unique value, range value), value class of generated entity (i.e., unique value, range value).
 
 ----- META_MODEL -
 ![Figure 1: Meta-model (part 1)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_part1.png "Figure 1: Meta-model (part 1)")
