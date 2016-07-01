@@ -116,7 +116,7 @@ No|Gender|Age
 Gen* offers some GAML operators to transform sample data into contingency table (frequency distribution of attributes) which then can be fed directly to the generator as input data.
 
 ## 3. Meta-model
-The meta-model of Gen* defines concepts for representing the input data for the generator. This section presents these concepts.
+The meta-model of Gen* defines concepts for representing the input data for the generator. This section presents these concepts. To simplify the presentation, this section divides the meta-model's concepts into several parts containing closely related concepts and introduce the parts one by one.
 
 The main purpose of Gen* is to generate synthetic populations. Therefore, we have two concepts: IPopulation and Entity. An IPopulation represents a synthetic population. An Entity represents an entity of a population. A population can contain several entities as members. An entity can contain several populations as members. This recursive structure aims to support multi-level organization of populations and entities.
 
@@ -129,14 +129,25 @@ An ISyntheticPopulationGenerator represents the population generator. We have tw
 **Figure 2: Synthetic population generators**
 
 
-A GenerationRule (a generation rule) encapsulates an input data format, for example, sample data, contingency table (frequency distribution), inference/deduction relationship. It defines how an input data is used to generate the attribute values. There are two types of generation rule: SampleBasedGenerationRule and SampleFreeGenerationRule.
+A GenerationRule (a generation rule) encapsulates an input data (e.g., sample data, contingency table,... ) and an algorithm helping to generate the synthetic population from associated the input data. There are two types of generation rule: SampleBasedGenerationRule and SampleFreeGenerationRule. SampleBasedGenerationRule contains a sample data as input data and an algorithm for generating the synthetic population from the sample data. SampleFreeGeneration includes an input data that is not sample data and an algorithm for generating the synthetic population from the input data.
 
 ![Figure 3: Generation rules](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/GenerationRules.png)
 **Figure 3: Generation rules**
 
 
+Each entity has a set of attributes. Entities of a population share the same set of attributes. An attribute has a data type and contains a set of valid values. AbstractAttribute and AttributeValue abstract classes are the bases of different types of attributes and attributes values in Gen*.
 
------ META_MODEL +
+![Figure 4: AbstractAttribute and Attribute Value](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/AbstractAttribute_AttributeValue.png)
+**Figure 4: Attribute and Attribute Value**
+
+
+
+![Figure 5: Attributes and Attribute Values](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Attributes_AttributeValues.png)
+**Figure 5: Attributes and Attribute Values**
+
+
+
+----- META_MODEL -
 ![Figure 1: Meta-model (part 1)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_part1.png "Figure 1: Meta-model (part 1)")
 **Figure 1: Meta-model (part 1)**
 
