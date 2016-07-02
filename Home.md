@@ -101,7 +101,11 @@ Others without professional activity|[2, 7]
 
 
 ## 2.3. Sample data
-Sample data is a set of individuals randomly sampled from a population. To collect the sample data, we often perform surveys on the target population. For example, the following table gives a sample data of a population of people of a city. The sample shows that we are interested in two attributes: Gender and Age. The sample size is 1000 people.
+Sample data is a set of entities randomly sampled from a population. To collect the sample data, we often perform surveys on the target population. Some national statistic offices offer sample data of population under CSV files. In theory, the type of entity can be anything. However, in reality, two types of popular entities are "people" and "household". We often find two kinds of public sample data that we call single sample data and compound sample data. A single sample data is a sample data that contain representative entities on one population such as "people" or "household". A compound sample data is a sample data that contain representative entities of two populations and there is a compositional relationship, i.e., group-component relationship, between entities of the two populations. For example, a compound sample data of household-people. The following paragraphs gives examples of sample data.
+
+
+### Sample data 1
+The following table gives an example of a (single) sample data of "people" population. Entity of this sample has three attributes: No, Gender and Age. The sample size is 1000 people.
 
 No|Gender|Age
 ----------------------------|----------------------------|-----------------
@@ -110,7 +114,47 @@ No|Gender|Age
 3|Female|60
 ...|...|...
 1000|Male|40
-**Table 6: A sample data of a population.**
+**Table 6: A sample data of "people" population.**
+
+
+### Sample data 2
+The following table gives an example of a (single) sample data of "household" population. Entity of this sample has hour attributes: Household ID, Household Size, Household Income, Household Type. The sample has 500 entities.
+Household ID|Household Size|Household Income|Household Type
+----------------------------|----------------------------|-----------------
+0|1|High|type1
+1|1|High|type2
+2|2|Low|type3
+...|...|...
+500|3|Low|type2
+**Table 7: A sample data of "household" population.**
+
+
+### Sample data 3
+The following two tables give an example of a compound sample data of "household-people". An entity of household can contain several people entities. We can consider that each table is a population (i.e., people and household). An important thing to note is that the relationship between household and people entity is established thanks to the "Household ID" attribute found in both populations.
+
+Household ID|Household Size|Household Income|Household Type
+----------------------------|----------------------------|-----------------
+0|1|High|type1
+1|1|High|type2
+2|2|Low|type3
+...|...|...
+400|3|Low|type2
+**Table 8: A sample data of "household" population.**
+
+
+Household ID|Gender|Age
+----------------------------|----------------------------|-----------------
+0|Male|35
+1|Female|37
+2|Female|60
+2|Male|65
+...|...|...
+400|Male|40
+400|Female|37
+400|Male|10
+**Table 9: A sample data of "people" population.**
+
+
 
 
 Gen* offers some GAML operators to transform sample data into contingency table (frequency distribution of attributes) which then can be fed directly to the generator as input data.
@@ -137,6 +181,8 @@ An ISyntheticPopulationGenerator represents the population generator. A generato
 
 An AbstractAttribute represents an attribute of the entity that we would like to generate, e.g., age, sex, socio-professional category. Each entity has a set of attributes. Entities of a population share the same set of attributes. An attribute has a data type and contains a set of valid values. AbstractAttribute and AttributeValue abstract classes are the bases of different types of attributes and attributes values in Gen*. The DataType concept represents the data type of an AttributeValue.
 
+An attribute has the following properties: name of attribute on input data, name of attribute on generated entity, data type of the attribute (and its valid values), value class of input data (i.e., unique value, range value), value class of generated entity (i.e., unique value, range value).
+
 ![Figure 4: AbstractAttribute and Attribute Value](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/AbstractAttribute_AttributeValue.png "Figure 4: AbstractAttribute and Attribute Value")
 
 **Figure 4: Attribute and Attribute Value**
@@ -145,13 +191,13 @@ Gen* supports three types of attribute: UniqueValuesAttribute, RangeValuesAttrib
 
 An UniqueValuesAttribute can consist of several instances of UniqueValue. For example, “sex” attribute of “inhabitant” population can be represented as an instance of UniqueValuesAttribute which consists of two instances of UniqueValue. These instances has boolean data type and take “true” and “false” as values to represent “male” and “female”. “Number of rooms” attribute of household can be represented as an instance of UniquesValueAttribute. This instance contains six instances of UniqueValue having integer as data type to represent six integers: 1, 2, 3, 4, 5, 6.
 
-A RangeValuesAttribute can consist of severals instances of RangeValue. For example, "age" attribute of "inhabitant" population can be represented as an instance of UniqueValuesAttribute which includes several instances of RangValue (e.g., [0..15], [16..30], [31..50], [50..100]).
+An UniqueValuesAttributeWithRangeInput can consist of several instances of UniqueValue. It is a special case of UniqueValuesAttribute in which the user can define a range value as input data (e.g., 0..10, 1..1000, ...). Gen* automatically parses the range input value and initialises the value unique values. For example, if the range input value is 0..10 then Gen* considers that the UniqueValuesAttributeWithRangeInput instance contains 11 valid unique value from 0 to 10. The data type of UniqueValuesAttributeWithRangeInput must be integer.
+
+A RangeValuesAttribute can consist of several instances of RangeValue. For example, "age" attribute of "inhabitant" population can be represented as an instance of UniqueValuesAttribute which includes several instances of RangValue (e.g., [0..15], [16..30], [31..50], [50..100]).
 
 
 ![Figure 5: Attributes and Attribute Values](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Attributes_AttributeValues.png "Figure 5: Attributes and Attribute Values")
 **Figure 5: Attributes and Attribute Values**
-
-An attribute has the following properties: name of attribute on input data, name of attribute on generated entity, data type of the attribute (and its valid values), value class of in data (i.e., unique value, range value), value class of generated entity (i.e., unique value, range value).
 
 The following figure includes the most basic concepts of the meta-model and their relationship. Each generator has a set of attributes. A generator can have one or several generation rules. The generator is responsible for generating the population. These basic concepts are abstract. We can define new kinds of attributes, generators and generation rules by subclassing these concepts. The meta-model is therefore extensible.
 
