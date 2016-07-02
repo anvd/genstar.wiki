@@ -119,6 +119,7 @@ No|Gender|Age
 
 ### Sample data 2
 The following table gives an example of a (single) sample data of "household" population. Entity of this sample has hour attributes: Household ID, Household Size, Household Income, Household Type. The sample has 500 entities.
+
 Household ID|Household Size|Household Income|Household Type
 ----------------------------|----------------------------|-----------------
 0|1|High|type1
@@ -133,11 +134,11 @@ Household ID|Household Size|Household Income|Household Type
 The following two tables give an example of a compound sample data of "household-people". An entity of household can contain several people entities. We can consider that each table is a population (i.e., people and household). An important thing to note is that the relationship between household and people entity is established thanks to the "Household ID" attribute found in both populations.
 
 Household ID|Household Size|Household Income|Household Type
-----------------------------|----------------------------|-----------------
+----------------------------|----------------------------|-----------------|-----------------
 0|1|High|type1
 1|1|High|type2
 2|2|Low|type3
-...|...|...
+...|...|...|...
 400|3|Low|type2
 **Table 8: A sample data of "household" population.**
 
