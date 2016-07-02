@@ -215,5 +215,5 @@ To generate the synthetic population using the sample-based approach, we use the
 **Figure 8: Sample-based generator**
 
 
-## 6. Using Gen* as a library
+## 4. Using Gen* as a library
 Gen* can be used as a library for synthetic population generation. Currently, user can use Gen* either from a Java program or a GAMA model. Please see the corresponding sections for further detail.
