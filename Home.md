@@ -121,7 +121,7 @@ No|Gender|Age
 The following table gives an example of a (single) sample data of "household" population. Entity of this sample has hour attributes: Household ID, Household Size, Household Income, Household Type. The sample has 500 entities.
 
 Household ID|Household Size|Household Income|Household Type
-----------------------------|----------------------------|-----------------
+----------------------------|----------------------------|-----------------|-----------------
 0|1|High|type1
 1|1|High|type2
 2|2|Low|type3
