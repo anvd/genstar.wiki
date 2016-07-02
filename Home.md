@@ -121,22 +121,24 @@ The meta-model of Gen* defines concepts for representing the input data for the 
 The main purpose of Gen* is to generate synthetic populations. Therefore, we have two concepts: IPopulation and Entity. An IPopulation represents a synthetic population. An Entity represents an entity of a population. A population can contain several entities as members. An entity can contain several populations as members. This recursive structure aims to support multi-level organization of populations and entities.
 
 ![Figure 1: IPopulation and Entity](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/IPopulation_Entity.png "Figure 1: IPopulation and Entity")
+
 **Figure 1: IPopulation and Entity**
 
 
 A GenerationRule (a generation rule) encapsulates an input data (e.g., sample data, contingency table,... ) and an algorithm helping to generate the synthetic population from associated the input data. There are two types of generation rule: SampleBasedGenerationRule and SampleFreeGenerationRule. SampleBasedGenerationRule contains a sample data as input data and an algorithm for generating the synthetic population from the sample data. SampleFreeGeneration includes an input data that is not sample data and an algorithm for generating the synthetic population from the input data.
 
-![Figure 2: Generation rules](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/GenerationRules.png)
+![Figure 2: Generation rules](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/GenerationRules.png "Figure 2: Generation rules")
 **Figure 2: Generation rules**
 
 An ISyntheticPopulationGenerator represents the population generator. A generator is composed of a set of generation rules. We have two kinds of population generator: SampleBasedGenerator and SampleFreeGenerator. The difference between the two is on their input data. A SampleBasedGenerator bases on sample data to generate synthetic population. A sample free generate bases on other kinds of input data (not sample data) to generate synthetic population.
 
-![Figure 3: Synthetic population generators](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Generators.png)
+![Figure 3: Synthetic population generators](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Generators.png "Figure 3: Synthetic population generators")
 **Figure 3: Synthetic population generators**
 
 An AbstractAttribute represents an attribute of the entity that we would like to generate, e.g., age, sex, socio-professional category. Each entity has a set of attributes. Entities of a population share the same set of attributes. An attribute has a data type and contains a set of valid values. AbstractAttribute and AttributeValue abstract classes are the bases of different types of attributes and attributes values in Gen*. The DataType concept represents the data type of an AttributeValue.
 
-![Figure 4: AbstractAttribute and Attribute Value](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/AbstractAttribute_AttributeValue.png)
+![Figure 4: AbstractAttribute and Attribute Value](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/AbstractAttribute_AttributeValue.png "Figure 4: AbstractAttribute and Attribute Value")
+
 **Figure 4: Attribute and Attribute Value**
 
 Gen* supports three types of attribute: UniqueValuesAttribute, RangeValuesAttribute and UniqueValuesAttributeWithRangeInput. There are two types of attribute value: UniqueValue and RangeValue. UniqueValue represents the unique values, e.g., male, female, 1, 2, … RangeValue encapsulates range values, e.g., [0, 2], [3, 5]. An AttributeValue has a data type such as boolean, string, integer, … 
@@ -146,25 +148,25 @@ An UniqueValuesAttribute can consist of several instances of UniqueValue. For ex
 A RangeValuesAttribute can consist of severals instances of RangeValue. For example, "age" attribute of "inhabitant" population can be represented as an instance of UniqueValuesAttribute which includes several instances of RangValue (e.g., [0..15], [16..30], [31..50], [50..100]).
 
 
-![Figure 5: Attributes and Attribute Values](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Attributes_AttributeValues.png)
+![Figure 5: Attributes and Attribute Values](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Attributes_AttributeValues.png "Figure 5: Attributes and Attribute Values")
 **Figure 5: Attributes and Attribute Values**
 
 An attribute has the following properties: name of attribute on input data, name of attribute on generated entity, data type of the attribute (and its valid values), value class of in data (i.e., unique value, range value), value class of generated entity (i.e., unique value, range value).
 
 The following figure includes the most basic concepts of the meta-model and their relationship. Each generator has a set of attributes. A generator can have one or several generation rules. The generator is responsible for generating the population. These basic concepts are abstract. We can define new kinds of attributes, generators and generation rules by subclassing these concepts. The meta-model is therefore extensible.
 
-![Figure 6: Basic concepts](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_BasicConcepts.png)
+![Figure 6: Basic concepts](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_BasicConcepts.png "Figure 6: Basic concepts")
 **Figure 6: Basic concepts**
 
 A SampleFreeGenerator can be composed of one or several sample free generation rules. There are currently three supported sample free generation rules: AttributeInferenceGenerationRule, FrequencyDistributionGenerationRule and CustomSampleFreeGenerationRule. An AttributeInferenceGenerationRule encapsulates an inference/deduction relationship between two attributes (e.g., table 4). A FrequencyDistributionRule represents a contingency table (e.g., table 1, table 2, table 3). If a custom free generation rules is not yet supported by Gen*, the user can implement his/her own generation rule by subclassing the CustomSampleFreeGenerationRule.
 
-![Figure 7: Sample free generator](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/SampleFreeGenerator.png)
+![Figure 7: Sample free generator](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/SampleFreeGenerator.png "Figure 7: Sample free generator")
 **Figure 7: Sample free generator**
 
 
 A instance of SampleBasedGenerator includes an instance of SampleBasedGenerationRule. ISampleData encapsulate the sample input data of a sample based generation rule. Currently, there are two supported sampled based generation rule: IpfGenerationRule and IpuGenerationRule. IpfGenerationRule generates a synthetic population using the Iterative Proportional Fitting (IPF) algorithm. IPF algorithm can only control one level of population (e.g., either household or inhabitant). IpuGenerationRule generates a synthetic population using the Iterative Proportional Updating (IPU) algorithm. IPU algorithm can control two levels of population: group level population and component level population (e.g., household population and inhabitant population).
 
-![Figure 8: Sample-based generator](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/SampleBasedGenerator.png)
+![Figure 8: Sample-based generator](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/SampleBasedGenerator.png "Figure 8: Sample-based generator")
 **Figure 8: Sample-based generator**
 
 
