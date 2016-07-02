@@ -161,7 +161,8 @@ Household ID|Gender|Age
 Gen* offers some GAML operators to transform sample data into contingency table (frequency distribution of attributes) which then can be fed directly to the generator as input data.
 
 ## 3. Meta-model
-The meta-model of Gen* defines concepts for representing the input data for the generator. This section presents these concepts. To simplify the presentation, this section divides the meta-model's concepts into several parts containing closely related concepts and introduce the parts one by one.
+### 3.1. Basic concepts
+The meta-model of Gen* defines concepts for representing the input data for the generator. This section presents these concepts. To simplify the presentation, this section divides the meta-model's concepts into several parts containing closely related concepts and introduces the parts one by one.
 
 The main purpose of Gen* is to generate synthetic populations. Therefore, we have two concepts: IPopulation and Entity. An IPopulation represents a synthetic population. An Entity represents an entity of a population. A population can contain several entities as members. An entity can contain several populations as members. This recursive structure aims to support multi-level organization of populations and entities.
 
@@ -170,7 +171,7 @@ The main purpose of Gen* is to generate synthetic populations. Therefore, we hav
 **Figure 1: IPopulation and Entity**
 
 
-A GenerationRule (a generation rule) encapsulates an input data (e.g., sample data, contingency table,... ) and an algorithm helping to generate the synthetic population from associated the input data. There are two types of generation rule: SampleBasedGenerationRule and SampleFreeGenerationRule. SampleBasedGenerationRule contains a sample data as input data and an algorithm for generating the synthetic population from the sample data. SampleFreeGeneration includes an input data that is not sample data and an algorithm for generating the synthetic population from the input data.
+A GenerationRule (a generation rule) encapsulates an input data (e.g., sample data, contingency table,... ) and an algorithm helping to generate the synthetic population from associated the input data. There are two types of generation rule: SampleBasedGenerationRule and SampleFreeGenerationRule. SampleBasedGenerationRule expects a sample data as input data and has an algorithm for generating the synthetic population from the sample data. SampleFreeGenerationRule includes an input data that is not sample data and an algorithm for generating the synthetic population from the input data.
 
 ![Figure 2: Generation rules](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/GenerationRules.png "Figure 2: Generation rules")
 **Figure 2: Generation rules**
@@ -180,7 +181,7 @@ An ISyntheticPopulationGenerator represents the population generator. A generato
 ![Figure 3: Synthetic population generators](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Generators.png "Figure 3: Synthetic population generators")
 **Figure 3: Synthetic population generators**
 
-An AbstractAttribute represents an attribute of the entity that we would like to generate, e.g., age, sex, socio-professional category. Each entity has a set of attributes. Entities of a population share the same set of attributes. An attribute has a data type and contains a set of valid values. AbstractAttribute and AttributeValue abstract classes are the bases of different types of attributes and attributes values in Gen*. The DataType concept represents the data type of an AttributeValue.
+An AbstractAttribute represents an attribute of the entity that we would like to generate, e.g., age, sex, socio-professional category. Each entity has a set of attributes. Entities of a population share the same set of attributes. An attribute can contain a set of valid values. Both attribute and the associated attribute values must have the same data type. AbstractAttribute and AttributeValue abstract classes are the bases of different types of attributes and attributes values in Gen*. The DataType concept represents the data type of an AttributeValue.
 
 An attribute has the following properties: name of attribute on input data, name of attribute on generated entity, data type of the attribute (and its valid values), value class of input data (i.e., unique value, range value), value class of generated entity (i.e., unique value, range value).
 
@@ -188,13 +189,13 @@ An attribute has the following properties: name of attribute on input data, name
 
 **Figure 4: Attribute and Attribute Value**
 
-Gen* supports three types of attribute: UniqueValuesAttribute, RangeValuesAttribute and UniqueValuesAttributeWithRangeInput. There are two types of attribute value: UniqueValue and RangeValue. UniqueValue represents the unique values, e.g., male, female, 1, 2, … RangeValue encapsulates range values, e.g., [0, 2], [3, 5]. An AttributeValue has a data type such as boolean, string, integer, … 
+Gen* supports three types of attribute: UniqueValuesAttribute, RangeValuesAttribute and UniqueValuesAttributeWithRangeInput. There are two types of attribute value: UniqueValue and RangeValue. UniqueValue represents the unique values, e.g., male, female, 1, 2, … RangeValue encapsulates range values, e.g., [0, 2], [3, 5]. Data type of UniqueValue can be boolean, string, integer, … Data type of RangeValue only be integer and float.
 
 An UniqueValuesAttribute can consist of several instances of UniqueValue. For example, “sex” attribute of “inhabitant” population can be represented as an instance of UniqueValuesAttribute which consists of two instances of UniqueValue. These instances has boolean data type and take “true” and “false” as values to represent “male” and “female”. “Number of rooms” attribute of household can be represented as an instance of UniquesValueAttribute. This instance contains six instances of UniqueValue having integer as data type to represent six integers: 1, 2, 3, 4, 5, 6.
 
-An UniqueValuesAttributeWithRangeInput can consist of several instances of UniqueValue. It is a special case of UniqueValuesAttribute in which the user can define a range value as input data (e.g., 0..10, 1..1000, ...). Gen* automatically parses the range input value and initialises the value unique values. For example, if the range input value is 0..10 then Gen* considers that the UniqueValuesAttributeWithRangeInput instance contains 11 valid unique value from 0 to 10. The data type of UniqueValuesAttributeWithRangeInput must be integer.
+An UniqueValuesAttributeWithRangeInput can consist of several instances of UniqueValue. It is a special case of UniqueValuesAttribute in which the user can define a range value as input data (e.g., 0..10, 1..1000, ...). Gen* automatically parses the range input value and initialises the valid unique values. For example, if the range input value is 0..10 then Gen* considers that the UniqueValuesAttributeWithRangeInput instance contains 11 valid unique value from 0 to 10. The data type of UniqueValuesAttributeWithRangeInput must be integer.
 
-A RangeValuesAttribute can consist of several instances of RangeValue. For example, "age" attribute of "inhabitant" population can be represented as an instance of UniqueValuesAttribute which includes several instances of RangValue (e.g., [0..15], [16..30], [31..50], [50..100]).
+A RangeValuesAttribute can consist of several instances of RangeValue. For example, "age" attribute of "inhabitant" population can be represented as an instance of UniqueValuesAttribute which includes several instances of RangValue (e.g., [0..15], [16..30], [31..50], [50..100]). RangeAttributeValue can accept only numeric data type such as integer, float.
 
 
 ![Figure 5: Attributes and Attribute Values](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Attributes_AttributeValues.png "Figure 5: Attributes and Attribute Values")
@@ -205,56 +206,24 @@ The following figure includes the most basic concepts of the meta-model and thei
 ![Figure 6: Basic concepts](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_BasicConcepts.png "Figure 6: Basic concepts")
 **Figure 6: Basic concepts**
 
-A SampleFreeGenerator can be composed of one or several sample free generation rules. There are currently three supported sample free generation rules: AttributeInferenceGenerationRule, FrequencyDistributionGenerationRule and CustomSampleFreeGenerationRule. An AttributeInferenceGenerationRule encapsulates an inference/deduction relationship between two attributes (e.g., table 4). A FrequencyDistributionRule represents a contingency table (e.g., table 1, table 2, table 3). If a custom free generation rules is not yet supported by Gen*, the user can implement his/her own generation rule by subclassing the CustomSampleFreeGenerationRule.
+
+### 3.2. Sample-free concepts
+To generate the synthetic population using the sample-free approach, we use the SampleFreeGenerator and subclasses of SampleFreeGenerationRule. A SampleFreeGenerator can be composed of one or several sample free generation rules. There are currently three supported sample free generation rules: AttributeInferenceGenerationRule, FrequencyDistributionGenerationRule and CustomSampleFreeGenerationRule. An AttributeInferenceGenerationRule encapsulates an inference/deduction relationship between two attributes (e.g., table 4). A FrequencyDistributionRule represents a contingency table (e.g., table 1, table 2, table 3). If a custom free generation rules is not yet supported by Gen*, the user can implement his/her own generation rule by subclassing the CustomSampleFreeGenerationRule.
 
 ![Figure 7: Sample free generator](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/SampleFreeGenerator.png "Figure 7: Sample free generator")
 **Figure 7: Sample free generator**
 
-
-A instance of SampleBasedGenerator includes an instance of SampleBasedGenerationRule. ISampleData encapsulate the sample input data of a sample based generation rule. Currently, there are two supported sampled based generation rule: IpfGenerationRule and IpuGenerationRule. IpfGenerationRule generates a synthetic population using the Iterative Proportional Fitting (IPF) algorithm. IPF algorithm can only control one level of population (e.g., either household or inhabitant). IpuGenerationRule generates a synthetic population using the Iterative Proportional Updating (IPU) algorithm. IPU algorithm can control two levels of population: group level population and component level population (e.g., household population and inhabitant population).
+### 3.2. Sample-based concepts
+To generate the synthetic population using the sample-based approach, we use the SampleBasedGenerator and subclasses of SampleBasedGenerationRule. An instance of SampleBasedGenerator includes an instance of SampleBasedGenerationRule. ISampleData encapsulate the sample input data of a sample based generation rule. Currently, there are two supported sampled based generation rule: IpfGenerationRule and IpuGenerationRule. IpfGenerationRule generates a synthetic population using the Iterative Proportional Fitting (IPF) algorithm. IPF algorithm can only control one level of population (e.g., either household or inhabitant). IpuGenerationRule generates a synthetic population using the Iterative Proportional Updating (IPU) algorithm. IPU algorithm can control two levels of population: group level population and component level population (e.g., household population and inhabitant population).
 
 ![Figure 8: Sample-based generator](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/SampleBasedGenerator.png "Figure 8: Sample-based generator")
 **Figure 8: Sample-based generator**
 
 
------ META_MODEL -
-![Figure 1: Meta-model (part 1)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_part1.png "Figure 1: Meta-model (part 1)")
-**Figure 1: Meta-model (part 1)**
-
-Figure 1 depicts the first part of the meta-model. In order to generate a synthetic population, we define a SyntheticPopulationGenerator. A SyntheticPopulationGenerator consists of one or several AbstractAttributes and GenerationRules. 
-
-An AbstractAttribute represents an attribute of the entity that we would like to generate, e.g., age, sex, socio-professional category. 
-
-A GenerationRule (a generation rule) encapsulates an input data format, for example, contingency table (frequency distribution), inference/deduction relationship. It defines how an input data is used to generate the attribute values. 
-
-A generator, SyntheticPopulationGenerator, is therefore based on a set of generation rules for generating a synthetic population.
-
-A SyntheticPopulation represents a synthetic population generated by a SyntheticPopulationGenerator. It consists of a set of generated entities. For example, a synthetic population of inhabitants contains a set of generated inhabitants. A synthetic population of households includes a set of generated households.
-
-![Figure 2: Meta-model (part 2)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_part2.png)
-**Figure 2: Meta-model (part 2)**
-
-Figure 2 presents two attribute types supported by Gen*: UniqueValuesAttribute and RangeValuesAttribute. There are two types of attribute value: UniqueValue and RangeValue. UniqueValue represents the unique values, e.g., male, female, 1, 2, … RangeValue encapsulates range values, e.g., [0, 2], [3, 5]. An AttributeValue has a data type such as boolean, string, integer, … The DataType concept represents the data type of an AttributeValue.
-
-An UniqueValuesAttribute can consist of several instances of UniqueValue. For example, “sex” attribute of “inhabitant” population can be represented as an instance of UniqueValuesAttribute which consists of two instances of UniqueValue. These instances has boolean data type and take “true” and “false” as values to represent “male” and “female”.
-“Number of rooms” attribute of household can be represented as an instance of UniquesValueAttribute. This instance contains six instances of UniqueValue having integer as data type to represent six integers: 1, 2, 3, 4, 5, 6.
+## 6. Java API
 
 
-![Figure 3: Meta-model (part 3)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/MetaModel_part3.png)
-**Figure 3: Meta-model (part 3)**
-
-Figure 3 depicts two types of generation rule supported by Gen*: FrequencyDistributionRule and AttributeInferenceGenerationRule.  A FrequencyDistributionRule represents a contingency table (e.g., table 1, table 2, table 3). An AttributeInferenceGenerationRule encapsulates an inference/deduction relationship between two attributes (e.g., table 4). The AttributeValuesFrequency represents the number of entities the same set of attribute values (frequency). For example, consider the population of Bondy by sex and age (table 1), the number of entities with {sex = male, age = [0, 2]} is 1374. The number of entities with {sex = female, age = [3, 5]} is 1375.
-
-
-![Figure 4: Meta-model (part 4)](https://github.com/anvd/genstar/blob/wiki/Wiki_Genstar/images/Metamodel_part4.png)
-**Figure 4: Meta-model (part 4)**
-
-GenstarGenerator represents the generation of synthetic populations. GenstarGenerator is composed of one or several SyntheticPopulationGenerator. For example, a GenstarGenerator consists of two synthetic population generators (SyntheticPopulationGenerator): “generator 1” and “generator 2”. Generator 1 is responsible for generating the population of households. Generator 2 is in charge of generating the population of inhabitants.
-IPopulationLinker helps to establish the relationships between the entities generated by the synthetic population generators. For example, a IPopulationLinker can be responsible for creating the compositional relationship between “household” and “inhabitant” entities, i.e., a household consists of one or several inhabitants as members.
-
------ META_MODEL -
-
-## 4. GAMA integration
+## 5. GAMA integration
 Gen* is integrated with [GAMA platform](https://github.com/gama-platform/gama). It offers a set of GAML operators allowing the modeller to control the generation of synthetic populations from a GAMA model. Instructions for the installation of Gen*'s GIT version can be found [here](https://github.com/anvd/genstar/wiki/Installing-the-GIT-version). This section presents how we can generate synthetic populations using GAML operators.
 
 ### Generating a synthetic population
