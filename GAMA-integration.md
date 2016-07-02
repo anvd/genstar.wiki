@@ -1,20 +1,33 @@
+Gen* is integrated with [GAMA platform](https://github.com/gama-platform/gama). It offers a set of GAML operators allowing the modeller to invoke Gen* supported operations from a GAMA model. Instructions for the installation of Gen*'s GIT version can be found [here](https://github.com/anvd/genstar/wiki/Installing-the-GIT-version). A set of example GAMA models is bundled in the "ummisco.genstar.gama.models" project to illustrate how to use different Gen* supported operations from GAMA model. For further detail, please explore their code and execute them in GAMA.
 
-## 5. GAMA integration
-Gen* is integrated with [GAMA platform](https://github.com/gama-platform/gama). It offers a set of GAML operators allowing the modeller to control the generation of synthetic populations from a GAMA model. Instructions for the installation of Gen*'s GIT version can be found [here](https://github.com/anvd/genstar/wiki/Installing-the-GIT-version). This section presents how we can generate synthetic populations using GAML operators.
+This section presents an example of how we can generate synthetic populations using the frequency distribution approach using GAML operators.
 
-### Generating a synthetic population
-In order to generate a synthetic population, the first step is to prepare input data. The second step is to use GAML operators to generate the synthetic population from the input data. This section details these two steps.
+## Example: Generating a synthetic population using the frequency distribution approach
+In order to generate a synthetic population, the first step is to prepare input data according to the approach in use. The second step is to use the appropriate GAML operator(s) to generate the synthetic population from the input data. This section details these two steps.
 
-#### Input data
-Input data for the generation of a synthetic population are formulated as the following CSV files:
-A CSV file defining the attributes that we want to generate
-A CSV file listing the generation rule files
-One or several CSV files defining the generation rule(s)
+## Preparing input data
+Input data for this generation are formulated as the following files:
+* A properties file
+* A CSV file defining the attributes that we want to generate
+* A CSV file listing the generation rule files
+* One or several CSV files defining the generation rule(s)
 
-Comma (,) is used as the delimiter between elements of the CSV files.
+Note: Comma (,) is used as the delimiter between elements of the CSV files.
 
-#### Attributes
-Attributes of the population that we would like to generate are defined in a CSV file. The first line is the file header. Each of the following lines defines an attribute. The following table describes the file header.
+### Properties file
+A Gen* operation often requires many input parameters. Properties file offer a convenient way to group several input many input parameter into one place. Each parameter can either be mandatory or optional.
+This properties file define the following information (properties):
+* POPULATION_NAME (mandatory): name of the generated population
+* ATTRIBUTES (mandatory): path to the attributes file
+* GENERATION_RULES (mandatory): path to a file containing the list of frequency distribution generation rules (i.e., contingency tables)
+* ANALYSIS_OUTPUT_FOLDER (optional): path to the folder containing the analysis of the generation result
+
+
+
+
+
+### Attributes file
+This CSV file contains the specification of the population attributes. The first line is the file header. Each of the following lines defines an attribute. The following table describes the file header.
 
 
 Order|Content|Signification
@@ -25,9 +38,9 @@ Order|Content|Signification
 4|Value Type On Data|attribute value type on input data. There are two attribute value types: Unique (for UniqueAttributeValue) and Range (for RangeAttributeValue). A range value consists of a min value and a max value which are delimited by a colon (min_value:max_value).
 5|Values|a list of attribute values. Each attribute value is delimited by a semicolon (;). Attribute values type is defined by “Value Type On Data”.
 6|Value Type On Entity|attribute value type on generated entity. There are also two attribute value types (Unique and Range) as attribute value type on input data.
-**Table 7: Header of the attribute file.**
+**Table 1: Header of the attribute file.**
 
-The following table gives an example of an attribute file.
+The following table gives the attributes file of this example.
 
 ```
 Name On Data,Name On Entity,Data Type,Value Type On Data,Values,Value Type On Entity
@@ -35,7 +48,7 @@ Category,category,string,Unique,C0; C1; C2; C3; C4; C5; C6; C7,Unique
 Gender,gender,bool,Unique,true; false,Unique
 Age,age,int,Range,0:4; 5:17; 18:24; 25:34; 35:49; 50:64; 65:100,Unique
 ```
-**Table 8: Attribute file example 1**
+**Table 2: Attributes file**
 
 
 The first line is the file header.
@@ -51,31 +64,18 @@ Name On Data|Name On Entity|Data Type|Value Type On Data|Values|Value Type On En
 Category|category|string|Unique|C0; C1; C2; C3; C4; C5; C6; C7|Unique
 Gender|gender|bool|Unique|true; false|Unique
 Age|age|int|Range|0:4; 5:17; 18:24; 25:34; 35:49; 50:64; 65:100|Unique
-**Table 9: Attribute file showed in tabular format.**
+**Table 3: Attribute file showed in tabular format.**
 
-#### Generation rules
-The generation rules used by the generator are listed in CSV file. The first line is the file header. Each of the following lines points to a generation specification file. The following table gives an example of the generation rule list file.
-
-
-Name|File|Rule Type
-----|----|---------
-Distribution 1|../includes/population/People_GenerationRule1_Data.csv|Frequency Distribution
-Distribution 2|../includes/population/People_GenerationRule2_Data.csv|Frequency Distribution
-**Table 10: Example of Generation rule list**
-
-The signification of the file header is detailed in the following table.
+#### Generation rules file
+This file contains a list of paths to frequency distribution generation rule files. Each path is on one line. The following table gives the content of the generation rule list file of this example. The list includes two paths.
 
 
-Header content|Signification
---------------|-------------
-Name|name of the generation rule
-File|path to the generation rule specification file. In a GAMA model project, this is often the relative path (with respect to the location of the model file) to the generation rule specification file.
-Rule Type|type of the generation rule. It can be either Frequency Distribution or Inference
-**Table 11: Header of generation rule list file.**
+../includes/population/People_GenerationRule1_Data.csv
+../includes/population/People_GenerationRule2_Data.csv
+**Table 4: Example of Generation rule list**
 
-
-#### Generation rule specification
-This CSV file gives the detail specification of a generation rule. The following two tables give examples of the frequency distribution generation rule.
+#### Frequency distribution generation rule specification
+A frequency distribution generation rule is defined in a CSV file. This following two tables  detail the specification of two frequency distribution generation rules of this example. It is in fact a contingency table with a slight modification to determine where an attribute in Input or Output.
 
 
 Category:Output|Age:Output|Frequency
@@ -93,7 +93,7 @@ C4|65:100|1
 C5|65:100|2123
 C6|65:100|0
 C7|65:100|0
-**Table 12: Frequency distribution generation rule example 1.**
+**Table 5: Frequency distribution generation rule 1.**
 
 
 Category:Input|Gender:Output|Frequency
@@ -105,9 +105,9 @@ C2|TRUE|301
 C5|FALSE|1096
 C6|FALSE|1407
 C7|FALSE|0
-**Table 13: Frequency distribution generation rule example 2.**
+**Table 6: Frequency distribution generation rule 2.**
 
-The first line is the file header. The last element (Frequency) of the header is the distribution frequency. Other elements of the header are written under the following format: “attribute name”:”attribute type”. “attribute name” is the attribute name. “attribute type” can take either Input or Output as value. The “Input” attribute type means that Gen* reads the attribute value from the GAMA agent. The “Output” attribute type means that Gen* generates the attribute value then writes the value to the GAMA agent.
+The first line is the file header. The last element of the header is the distribution frequency (Frequency). Other elements of the header are written under the following format: “attribute name”:”attribute type”. “attribute name” is the attribute name. “attribute type” can take either Input or Output as value. The “Input” attribute type means that Gen* reads the attribute value from the generated entity in order to decide the value of the "Output" attribute(s). The “Output” attribute(s) type means that Gen* generates the attribute value basing on the value of "Input" attribute(s).
 
 #### GAML operators
 In order to generate a synthetic population, the modeler can use “population_from_csv” operator. This operator expects the following parameters:
